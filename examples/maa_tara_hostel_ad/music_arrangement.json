@@ -1,0 +1,165 @@
+{
+  "schema_info": {
+    "format": "abundance_music_arrangement_v1",
+    "timing_unit": "seconds",
+    "canonical_sample_rate_hz": 44100,
+    "frame_conversion_formula": "round(seconds * 44100)",
+    "note": "All creative timings are in seconds for easy editing. Convert to 44,100 Hz integer frames when generating production.json v1."
+  },
+  "metadata": {
+    "project_name": "Maa Tara Hostel Advertisement",
+    "location": "Dumdum, Kolkata",
+    "total_duration_seconds": 60.0,
+    "total_duration_frames_44100": 2646000,
+    "tempo_bpm": 122,
+    "time_signature": "4/4",
+    "musical_key": "D minor (folk-Dorian inflection)",
+    "rhythmic_motif": "Dhan-te-na-na, dhum-dhum-dhoom",
+    "genre_fusion": "Bengali festival/folk-inspired percussion + modern electronic",
+    "stem_separation_policy": "Instrumental music must remain strictly separate from voiceover. Never bake VO into music stems."
+  },
+  "prototype_plan": {
+    "prototype_duration_seconds": 14.0,
+    "prototype_duration_frames_44100": 617400,
+    "included_sections": [
+      "sec_01_opening_hook",
+      "sec_02_gradual_build (0.0s-14.0s slice)"
+    ],
+    "prototype_ending": {
+      "start_seconds": 11.5,
+      "end_seconds": 14.0,
+      "transition_type": "percussive_resolve_and_fade_out",
+      "description": "For the standalone 14s prototype, resolve on a crisp dhum-dhum-dhoom hit at 12.0s and fade out cleanly by 14.0s."
+    }
+  },
+  "sections": [
+    {
+      "section_id": "sec_01_opening_hook",
+      "name": "Energetic Opening & Hook",
+      "start_seconds": 0.0,
+      "end_seconds": 6.0,
+      "in_prototype": true,
+      "energy_level": 0.85,
+      "tempo_bpm": 122,
+      "rhythm_pattern": {
+        "motif": "Dhan-te-na-na, dhum-dhum-dhoom",
+        "feel": "Syncopated Bengali festival call-and-response locked to 4-on-the-floor electronic pulse",
+        "accent_beats": [1.0, 2.5, 4.0]
+      },
+      "instrument_roles": {
+        "folk_percussion": "Live-recorded or licensed dhak/khol/kanshi call pattern (no synthetic substitute claimed as authentic)",
+        "electronic_drums": "Punchy electronic kick and crisp hi-hat offbeats",
+        "bass": "Tight sub-bass stabs reinforcing the 'dhum-dhum-dhoom' hits",
+        "melodic_synth": "Bright festival-inspired brass/pluck stab leaving 1kHz-4kHz clear for 'Aa Gaya' hook"
+      },
+      "transition_out": "Short percussive fill at 5.75s dropping into a tighter groove for the build",
+      "vo_headroom_notes": "Full instrumental punch from 0.0s-1.8s; duck -3 dB under 'Aa Gaya, Aa Gaya, Aa Gaya!' (1.8s-4.5s) and opening promise."
+    },
+    {
+      "section_id": "sec_02_gradual_build",
+      "name": "Gradual Build",
+      "start_seconds": 6.0,
+      "end_seconds": 18.0,
+      "in_prototype": true,
+      "prototype_slice_end_seconds": 14.0,
+      "energy_level": "0.55 -> 0.78",
+      "tempo_bpm": 122,
+      "rhythm_pattern": {
+        "motif": "Dhan-te-na-na (stripped back groove)",
+        "feel": "Steady driving pulse with subtle folk percussion ghost notes"
+      },
+      "instrument_roles": {
+        "folk_percussion": "Lighter khol/tabla-style rhythmic bed keeping forward motion",
+        "electronic_drums": "Filtered kick + steady 16th-note shaker/hat",
+        "bass": "Rolling pulsing bassline",
+        "melodic_synth": "Plucked electronic arpeggio gradually opening its low-pass filter"
+      },
+      "transition_out": "Filter opens into pre-drop riser section at 18.0s (or resolves at 11.5s-14.0s in prototype mode)",
+      "vo_headroom_notes": "Keep mid-range uncluttered so storytelling VO ('students, job seekers, business visitors') sits effortlessly on top."
+    },
+    {
+      "section_id": "sec_03_pre_drop_riser",
+      "name": "Pre-Drop Tension & Riser",
+      "start_seconds": 18.0,
+      "end_seconds": 24.0,
+      "in_prototype": false,
+      "energy_level": "0.78 -> 0.92",
+      "tempo_bpm": 122,
+      "rhythm_pattern": {
+        "motif": "Accelerating snare/dhak roll into 1-beat silence before drop",
+        "feel": "Rising festival excitement"
+      },
+      "instrument_roles": {
+        "folk_percussion": "Crescendoing dhak/khol roll from 21.0s to 23.5s",
+        "electronic_drums": "Snare build doubling subdivisions (8ths -> 16ths)",
+        "bass": "Suspended root pedal tone",
+        "melodic_synth": "Upward pitch/filter riser; 0.4s breath/gap at 23.6s-24.0s before the drop"
+      },
+      "transition_out": "Hard cut / breath at 23.6s launching into the full drop at 24.0s",
+      "vo_headroom_notes": "VO finishes at 23.5s so the 0.5s pre-drop impact breathes cleanly."
+    },
+    {
+      "section_id": "sec_04_powerful_drop",
+      "name": "Powerful Musical Drop",
+      "start_seconds": 24.0,
+      "end_seconds": 36.0,
+      "in_prototype": false,
+      "energy_level": 0.98,
+      "tempo_bpm": 122,
+      "rhythm_pattern": {
+        "motif": "Dhan-te-na-na, dhum-dhum-dhoom (full festival-electronic lock)",
+        "feel": "Anthemic, joyous, modern Kolkata energy"
+      },
+      "instrument_roles": {
+        "folk_percussion": "Full recorded dhak + kanshi groove driving the syncopation",
+        "electronic_drums": "Heavy sidechained electronic kick, crisp clap/snare on 2 and 4",
+        "bass": "Warm, wide electronic sub + mid-bass",
+        "melodic_synth": "Celebratory folk-inflected lead synth playing call-and-response in VO pauses"
+      },
+      "transition_out": "Electronic drums pull back at 35.5s, leaving warm harmonic sustain into the emotional climax",
+      "vo_headroom_notes": "Carve 1.5kHz-3.5kHz on lead synth and keep music bed -5 dB under VO so 'affordable, comfortable accommodation with good food' is 100% intelligible."
+    },
+    {
+      "section_id": "sec_05_emotional_climax",
+      "name": "Emotional Climax",
+      "start_seconds": 36.0,
+      "end_seconds": 48.0,
+      "in_prototype": false,
+      "energy_level": 0.88,
+      "tempo_bpm": 122,
+      "rhythm_pattern": {
+        "motif": "Half-time feel with warm acoustic-electronic pulse",
+        "feel": "Inspiring, hopeful, grounded"
+      },
+      "instrument_roles": {
+        "folk_percussion": "Soft, resonant khol/ghungroo-style pulse",
+        "electronic_drums": "Deep, warm halftime kick + soft clap",
+        "bass": "Sustained warm sub-bass",
+        "melodic_lead": "Expressive acoustic-inspired lead (bansuri/dotara-style) + lush wide synth pads"
+      },
+      "transition_out": "Quick upbeat percussive pickup at 47.5s leading back into the final hook",
+      "vo_headroom_notes": "Supportive emotional bed (-5 dB) under 'Focus on your studies. Build your career. Chase your dreams.'"
+    },
+    {
+      "section_id": "sec_06_memorable_ending",
+      "name": "Hook Callback & Memorable Ending",
+      "start_seconds": 48.0,
+      "end_seconds": 60.0,
+      "in_prototype": false,
+      "energy_level": "0.90 -> 0.0",
+      "tempo_bpm": 122,
+      "rhythm_pattern": {
+        "motif": "Dhan-te-na-na, dhum-dhum-dhoom (final signature)",
+        "feel": "Bright, decisive, memorable brand sign-off"
+      },
+      "instrument_roles": {
+        "folk_percussion": "Crisp dhak/kanshi callback at 48.0s and final 'dhum-dhum-dhoom' button at 58.0s-58.8s",
+        "electronic_drums": "Clean groove under CTA (48.0s-57.5s), stopping cleanly for final button",
+        "bass": "Tight root-note anchor",
+        "melodic_synth": "Short signature motif resolving on tonic at 58.8s with natural 1.2s tail to 60.0s"
+      },
+      "transition_out": "Clean natural decay to silence at 60.0s",
+      "vo_headroom_notes": "Keep CTA (address/phone/rate placeholders) ultra-clear at -6 dB music bed before bringing music up for the 57.5s-60.0s button."
+    }
+  ]
+}

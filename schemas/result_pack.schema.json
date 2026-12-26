@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.abundance-sound-studio.local/v4/result_pack.schema.json",
+  "title": "Abundance Sound Studio V4 Result Pack result.json (result_version 1)",
+  "description": "Schema for the result.json member of a result-pack ZIP. Archive layout: result.json, manifest.json (asset_manifest.schema.json), and one root-level audio file per completed asset in the manifest. Asset file fields live in manifest.json; cross-file rules (job ID agreement, generated source kind, exact member set, checksums, duplicate content) are enforced by app.jobs.result_pack.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "result_version",
+    "job_id",
+    "completed_at",
+    "generator",
+    "notes",
+    "job_pack_checksum"
+  ],
+  "properties": {
+    "result_version": { "const": 1 },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "generator": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "pattern": "\\S" },
+        { "type": "null" }
+      ]
+    },
+    "notes": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "pattern": "\\S" },
+        { "type": "null" }
+      ]
+    },
+    "job_pack_checksum": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["algorithm", "value"],
+          "properties": {
+            "algorithm": { "const": "sha256" },
+            "value": { "type": "string", "pattern": "^[0-9a-fA-F]{64}$" }
+          }
+        },
+        { "type": "null" }
+      ]
+    }
+  }
+}

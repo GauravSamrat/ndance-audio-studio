@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.abundance-sound-studio.local/v4/asset_manifest.schema.json",
+  "title": "Abundance Sound Studio V4 Asset Manifest (manifest_version 1)",
+  "description": "Versioned manifest of audio asset provenance, licence and file facts. The Python validators enforce additional rules JSON Schema cannot express, including unique asset_id values and cross-field filename/status consistency; this schema mirrors the same shape and main conditional rules.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "assets"],
+  "properties": {
+    "manifest_version": {
+      "const": 1
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/asset"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$"
+    },
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "nullableNonEmptyString": {
+      "anyOf": [
+        { "$ref": "#/$defs/nonEmptyString" },
+        { "type": "null" }
+      ]
+    },
+    "filename": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^(?!\\.{1,2}$)(?!.*[ .]$)[^<>:\"/\\\\|?*\\u0000-\\u001f]+$"
+    },
+    "nullableFilename": {
+      "anyOf": [
+        { "$ref": "#/$defs/filename" },
+        { "type": "null" }
+      ]
+    },
+    "nullableId": {
+      "anyOf": [
+        { "$ref": "#/$defs/id" },
+        { "type": "null" }
+      ]
+    },
+    "checksum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["algorithm", "value"],
+      "properties": {
+        "algorithm": { "const": "sha256" },
+        "value": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{64}$"
+        }
+      }
+    },
+    "nullableChecksum": {
+      "anyOf": [
+        { "$ref": "#/$defs/checksum" },
+        { "type": "null" }
+      ]
+    },
+    "nullableUri": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^https?://\\S+$"
+        },
+        { "type": "null" }
+      ]
+    },
+    "licence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "url",
+        "commercial_use",
+        "commercial_use_notes",
+        "attribution_required",
+        "attribution_text"
+      ],
+      "properties": {
+        "name": { "$ref": "#/$defs/nonEmptyString" },
+        "url": { "$ref": "#/$defs/nullableUri" },
+        "commercial_use": {
+          "enum": ["allowed", "conditional", "not_allowed", "unknown"]
+        },
+        "commercial_use_notes": { "$ref": "#/$defs/nullableNonEmptyString" },
+        "attribution_required": {
+          "type": ["boolean", "null"]
+        },
+        "attribution_text": { "$ref": "#/$defs/nullableNonEmptyString" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "name": { "const": "unknown" } },
+            "required": ["name"]
+          },
+          "then": {
+            "properties": {
+              "url": { "type": "null" },
+              "commercial_use": { "const": "unknown" },
+              "attribution_required": { "type": "null" },
+              "attribution_text": { "type": "null" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "name": { "not": { "const": "unknown" } },
+              "commercial_use": { "const": "conditional" }
+            },
+            "required": ["name", "commercial_use"]
+          },
+          "then": {
+            "properties": {
+              "commercial_use_notes": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "attribution_required": { "const": true } },
+            "required": ["attribution_required"]
+          },
+          "then": {
+            "properties": {
+              "attribution_text": { "$ref": "#/$defs/nonEmptyString" }
+            }
+          },
+          "else": {
+            "properties": {
+              "attribution_text": { "type": "null" }
+            }
+          }
+        }
+      ]
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "job_id",
+        "request_asset_id",
+        "filename",
+        "asset_type",
+        "source_kind",
+        "provider",
+        "model_name",
+        "model_version",
+        "prompt_or_text",
+        "seed",
+        "licence",
+        "created_at",
+        "sample_rate",
+        "channels",
+        "duration_seconds",
+        "checksum",
+        "generation_status"
+      ],
+      "properties": {
+        "asset_id": { "$ref": "#/$defs/id" },
+        "job_id": { "$ref": "#/$defs/nullableId" },
+        "request_asset_id": { "$ref": "#/$defs/nullableId" },
+        "filename": { "$ref": "#/$defs/nullableFilename" },
+        "asset_type": {
+          "enum": ["music", "narration", "ambient", "sfx", "stem", "other"]
+        },
+        "source_kind": {
+          "enum": ["manual_import", "generated"]
+        },
+        "provider": { "$ref": "#/$defs/nonEmptyString" },
+        "model_name": { "$ref": "#/$defs/nullableNonEmptyString" },
+        "model_version": { "$ref": "#/$defs/nullableNonEmptyString" },
+        "prompt_or_text": { "$ref": "#/$defs/nullableNonEmptyString" },
+        "seed": {
+          "anyOf": [
+            { "type": "integer", "minimum": 0, "maximum": 9223372036854775807 },
+            { "type": "null" }
+          ]
+        },
+        "licence": { "$ref": "#/$defs/licence" },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sample_rate": {
+          "anyOf": [
+            { "type": "integer", "minimum": 1 },
+            { "type": "null" }
+          ]
+        },
+        "channels": {
+          "anyOf": [
+            { "type": "integer", "minimum": 1 },
+            { "type": "null" }
+          ]
+        },
+        "duration_seconds": {
+          "anyOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "null" }
+          ]
+        },
+        "checksum": { "$ref": "#/$defs/nullableChecksum" },
+        "generation_status": {
+          "enum": ["imported", "completed", "failed", "cancelled"]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "source_kind": { "const": "manual_import" } },
+            "required": ["source_kind"]
+          },
+          "then": {
+            "properties": {
+              "provider": { "const": "manual" },
+              "job_id": { "type": "null" },
+              "request_asset_id": { "type": "null" },
+              "model_name": { "type": "null" },
+              "model_version": { "type": "null" },
+              "seed": { "type": "null" },
+              "generation_status": { "const": "imported" }
+            }
+          },
+          "else": {
+            "properties": {
+              "job_id": { "$ref": "#/$defs/id" },
+              "provider": {
+                "$ref": "#/$defs/nonEmptyString",
+                "not": { "const": "manual" }
+              },
+              "model_name": { "$ref": "#/$defs/nonEmptyString" },
+              "model_version": { "$ref": "#/$defs/nonEmptyString" },
+              "prompt_or_text": { "$ref": "#/$defs/nonEmptyString" },
+              "generation_status": {
+                "enum": ["completed", "failed", "cancelled"]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "generation_status": { "enum": ["imported", "completed"] }
+            },
+            "required": ["generation_status"]
+          },
+          "then": {
+            "properties": {
+              "filename": { "$ref": "#/$defs/filename" },
+              "checksum": { "$ref": "#/$defs/checksum" },
+              "sample_rate": { "type": "integer", "minimum": 1 },
+              "channels": { "type": "integer", "minimum": 1 },
+              "duration_seconds": { "type": "number", "exclusiveMinimum": 0 }
+            }
+          },
+          "else": {
+            "properties": {
+              "filename": { "type": "null" },
+              "checksum": { "type": "null" },
+              "sample_rate": { "type": "null" },
+              "channels": { "type": "null" },
+              "duration_seconds": { "type": "null" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

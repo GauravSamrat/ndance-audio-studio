@@ -1,0 +1,56 @@
+{
+  "job_version": 1,
+  "job_id": "job_morning_himalayas_001",
+  "title": "Morning in the Himalayas",
+  "created_at": "2026-12-26T00:30:00Z",
+  "notes": "Phase 0 example job. Batch-generation instructions only; no audio is included. Check docs/phase0_notebooks.md before running any model.",
+  "model_preferences": [
+    {
+      "asset_type": "music",
+      "provider": "ACE-Step",
+      "model_name": "ACE-Step 1.5",
+      "model_version": "acestep-v15-turbo"
+    },
+    {
+      "asset_type": "narration",
+      "provider": "Resemble AI",
+      "model_name": "Chatterbox Multilingual V3",
+      "model_version": "v3"
+    },
+    {
+      "asset_type": "sfx",
+      "provider": "Stability AI",
+      "model_name": "Stable Audio 3",
+      "model_version": "stable-audio-3-small-sfx"
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "ast_morning_music_001",
+      "asset_type": "music",
+      "title": "Dawn raga for a Himalayan morning",
+      "prompt_file": "prompts/ast_morning_music_001.txt",
+      "requested_duration_seconds": 30.0,
+      "take_count": 2,
+      "seed": null
+    },
+    {
+      "asset_id": "ast_morning_narration_001",
+      "asset_type": "narration",
+      "title": "Opening narration",
+      "prompt_file": "prompts/ast_morning_narration_001.txt",
+      "requested_duration_seconds": 12.0,
+      "take_count": 1,
+      "seed": null
+    },
+    {
+      "asset_id": "ast_morning_sfx_001",
+      "asset_type": "sfx",
+      "title": "Temple bell and distant birds",
+      "prompt_file": "prompts/ast_morning_sfx_001.txt",
+      "requested_duration_seconds": 8.0,
+      "take_count": 1,
+      "seed": 42
+    }
+  ]
+}

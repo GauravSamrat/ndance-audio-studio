@@ -1,0 +1,12 @@
+# Abundance Sound Studio V4 — M2A runtime requirements.
+#
+# Pinned to the exact versions that passed the M2A dependency compatibility
+# gate on Windows 10 x64 + CPython 3.11.9 (see docs/m2_dependency_compatibility.md).
+# M2A uses: Qt Studio shell (PySide6-Essentials), audio probing/resampling and
+# playback backend availability checks only. No model runtimes are included.
+PySide6-Essentials==6.12.1
+numpy==2.4.6
+soundfile==0.14.0
+soxr==0.5.0.post1
+miniaudio==1.73
+sounddevice==0.5.6

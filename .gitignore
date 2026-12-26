@@ -1,0 +1,23 @@
+# Python bytecode and test caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local environments (not created by Milestone 1)
+.venv/
+venv/
+
+# Local working libraries and temporary extraction/import folders
+# (the checked-in example folder examples/morning_in_the_himalayas/job_pack stays tracked)
+library/
+*.tmp
+
+# Editors / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

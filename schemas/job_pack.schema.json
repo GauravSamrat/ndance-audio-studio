@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.abundance-sound-studio.local/v4/job_pack.schema.json",
+  "title": "Abundance Sound Studio V4 Job Pack job.json (job_version 1)",
+  "description": "Schema for the job.json member of a job-pack ZIP. Archive layout: job.json, optional README.txt, and prompts/<asset_id>.txt for every asset. Prompt text is stored only in the prompt file, not inline. The Python validator also enforces unique job/asset IDs, one preference per asset_type, a preference for every requested asset_type, and the exact archive member set.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job_version",
+    "job_id",
+    "title",
+    "created_at",
+    "notes",
+    "model_preferences",
+    "assets"
+  ],
+  "properties": {
+    "job_version": { "const": 1 },
+    "job_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "anyOf": [
+        { "type": "string", "minLength": 1, "pattern": "\\S" },
+        { "type": "null" }
+      ]
+    },
+    "model_preferences": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/modelPreference" }
+    },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/assetRequest" }
+    }
+  },
+  "$defs": {
+    "assetType": {
+      "enum": ["music", "narration", "ambient", "sfx", "stem", "other"]
+    },
+    "modelPreference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["asset_type", "provider", "model_name", "model_version"],
+      "properties": {
+        "asset_type": { "$ref": "#/$defs/assetType" },
+        "provider": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "not": { "const": "manual" }
+        },
+        "model_name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      }
+    },
+    "assetRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "asset_id",
+        "asset_type",
+        "title",
+        "prompt_file",
+        "requested_duration_seconds",
+        "take_count",
+        "seed"
+      ],
+      "properties": {
+        "asset_id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$"
+        },
+        "asset_type": { "$ref": "#/$defs/assetType" },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "prompt_file": {
+          "type": "string",
+          "pattern": "^prompts/[A-Za-z0-9][A-Za-z0-9_-]{2,63}\\.txt$"
+        },
+        "requested_duration_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 600
+        },
+        "take_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "seed": {
+          "anyOf": [
+            { "type": "integer", "minimum": 0, "maximum": 9223372036854775807 },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  }
+}

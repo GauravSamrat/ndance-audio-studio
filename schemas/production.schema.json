@@ -1,0 +1,464 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.abundance-sound-studio.local/v4/production.schema.json",
+  "title": "Abundance Sound Studio V4 Production (production_version 1)",
+  "description": "Canonical 44,100 Hz integer-frame production document. Python validation enforces additional cross-field rules: unique IDs, updated_at >= created_at, role-matched Creative Direction kinds, clips within duration, non-overlapping fades, and bounded global clip count. There are no seconds-valued timeline fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "production_version",
+    "production_id",
+    "title",
+    "template_id",
+    "created_at",
+    "updated_at",
+    "settings",
+    "tracks"
+  ],
+  "properties": {
+    "production_version": {
+      "const": 1
+    },
+    "production_id": {
+      "$ref": "#/$defs/id"
+    },
+    "title": {
+      "$ref": "#/$defs/nonEmpty200"
+    },
+    "template_id": {
+      "anyOf": [
+        {
+          "enum": ["cinematic", "nature", "documentary", "meditation", "podcast"]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "settings": {
+      "$ref": "#/$defs/settings"
+    },
+    "tracks": {
+      "type": "array",
+      "maxItems": 32,
+      "items": {
+        "$ref": "#/$defs/track"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{2,63}$"
+    },
+    "sha256Like": {
+      "type": "string",
+      "pattern": "^[0-9a-fA-F]{64}$"
+    },
+    "nonEmpty40": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "nonEmpty100": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "nonEmpty200": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+    },
+    "text100": {
+      "anyOf": [
+        {"$ref": "#/$defs/nonEmpty100"},
+        {"type": "null"}
+      ]
+    },
+    "text200": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {"type": "null"}
+      ]
+    },
+    "text300": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {"type": "null"}
+      ]
+    },
+    "text500": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {"type": "null"}
+      ]
+    },
+    "text2000": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {"type": "null"}
+      ]
+    },
+    "text10000": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "pattern": "^\\S(?:[\\s\\S]*\\S)?$"
+        },
+        {"type": "null"}
+      ]
+    },
+    "text40": {
+      "anyOf": [
+        {"$ref": "#/$defs/nonEmpty40"},
+        {"type": "null"}
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 32,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmpty100"
+      }
+    },
+    "energy": {
+      "anyOf": [
+        {"type": "integer", "minimum": 0, "maximum": 100},
+        {"type": "null"}
+      ]
+    },
+    "musicDirection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "mood", "energy", "tempo_bpm", "instrumentation", "vocals", "notes"],
+      "properties": {
+        "kind": {"const": "music"},
+        "mood": {"$ref": "#/$defs/text300"},
+        "energy": {"$ref": "#/$defs/energy"},
+        "tempo_bpm": {
+          "anyOf": [
+            {"type": "number", "minimum": 40, "maximum": 220},
+            {"type": "null"}
+          ]
+        },
+        "instrumentation": {"$ref": "#/$defs/tags"},
+        "vocals": {
+          "anyOf": [
+            {"enum": ["none", "lead", "choir", "texture"]},
+            {"type": "null"}
+          ]
+        },
+        "notes": {"$ref": "#/$defs/text2000"}
+      }
+    },
+    "narrationDirection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "script",
+        "tone",
+        "language",
+        "voice_preference",
+        "pace",
+        "pronunciation_notes",
+        "notes"
+      ],
+      "properties": {
+        "kind": {"const": "narration"},
+        "script": {"$ref": "#/$defs/text10000"},
+        "tone": {"$ref": "#/$defs/text200"},
+        "language": {"$ref": "#/$defs/text40"},
+        "voice_preference": {"$ref": "#/$defs/text300"},
+        "pace": {
+          "anyOf": [
+            {"type": "number", "minimum": 0.5, "maximum": 2.0},
+            {"type": "null"}
+          ]
+        },
+        "pronunciation_notes": {"$ref": "#/$defs/text2000"},
+        "notes": {"$ref": "#/$defs/text2000"}
+      }
+    },
+    "ambientDirection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "environment",
+        "time_of_day",
+        "weather",
+        "intensity",
+        "elements",
+        "seamless",
+        "notes"
+      ],
+      "properties": {
+        "kind": {"const": "ambient"},
+        "environment": {"$ref": "#/$defs/text300"},
+        "time_of_day": {"$ref": "#/$defs/text100"},
+        "weather": {"$ref": "#/$defs/text200"},
+        "intensity": {"$ref": "#/$defs/energy"},
+        "elements": {"$ref": "#/$defs/tags"},
+        "seamless": {
+          "anyOf": [
+            {"type": "boolean"},
+            {"type": "null"}
+          ]
+        },
+        "notes": {"$ref": "#/$defs/text2000"}
+      }
+    },
+    "sfxDirection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "description",
+        "intensity",
+        "duration_hint_seconds",
+        "elements",
+        "notes"
+      ],
+      "properties": {
+        "kind": {"const": "sfx"},
+        "description": {"$ref": "#/$defs/text500"},
+        "intensity": {"$ref": "#/$defs/energy"},
+        "duration_hint_seconds": {
+          "anyOf": [
+            {"type": "number", "minimum": 0, "maximum": 600},
+            {"type": "null"}
+          ]
+        },
+        "elements": {"$ref": "#/$defs/tags"},
+        "notes": {"$ref": "#/$defs/text2000"}
+      }
+    },
+    "genericDirection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "notes"],
+      "properties": {
+        "kind": {"const": "generic"},
+        "notes": {"$ref": "#/$defs/text2000"}
+      }
+    },
+    "direction": {
+      "anyOf": [
+        {"$ref": "#/$defs/musicDirection"},
+        {"$ref": "#/$defs/narrationDirection"},
+        {"$ref": "#/$defs/ambientDirection"},
+        {"$ref": "#/$defs/sfxDirection"},
+        {"$ref": "#/$defs/genericDirection"}
+      ]
+    },
+    "render": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "subtype", "peak_ceiling"],
+      "properties": {
+        "format": {"const": "wav"},
+        "subtype": {"const": "PCM_16"},
+        "peak_ceiling": {"const": 0.98}
+      }
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "duration_frames",
+        "sample_rate",
+        "channels",
+        "master_gain_db",
+        "render"
+      ],
+      "properties": {
+        "duration_frames": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 635040000
+        },
+        "sample_rate": {"const": 44100},
+        "channels": {"const": 2},
+        "master_gain_db": {
+          "type": "number",
+          "minimum": -60,
+          "maximum": 12
+        },
+        "render": {"$ref": "#/$defs/render"}
+      }
+    },
+    "clip": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clip_id",
+        "asset_id",
+        "asset_sha256",
+        "timeline_start_frame",
+        "source_in_frame",
+        "source_out_frame",
+        "gain_db",
+        "pan",
+        "fade_in_frames",
+        "fade_out_frames",
+        "direction"
+      ],
+      "properties": {
+        "clip_id": {"$ref": "#/$defs/id"},
+        "asset_id": {"$ref": "#/$defs/id"},
+        "asset_sha256": {"$ref": "#/$defs/sha256Like"},
+        "timeline_start_frame": {"type": "integer", "minimum": 0},
+        "source_in_frame": {"type": "integer", "minimum": 0},
+        "source_out_frame": {"type": "integer", "minimum": 1},
+        "gain_db": {"type": "number", "minimum": -60, "maximum": 12},
+        "pan": {"type": "number", "minimum": -1, "maximum": 1},
+        "fade_in_frames": {"type": "integer", "minimum": 0},
+        "fade_out_frames": {"type": "integer", "minimum": 0},
+        "direction": {"$ref": "#/$defs/direction"}
+      }
+    },
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "track_id",
+        "name",
+        "role",
+        "gain_db",
+        "pan",
+        "mute",
+        "solo",
+        "default_direction",
+        "clips"
+      ],
+      "properties": {
+        "track_id": {"$ref": "#/$defs/id"},
+        "name": {"$ref": "#/$defs/nonEmpty100"},
+        "role": {
+          "enum": ["music", "narration", "ambient", "sfx", "stem", "other"]
+        },
+        "gain_db": {"type": "number", "minimum": -60, "maximum": 12},
+        "pan": {"type": "number", "minimum": -1, "maximum": 1},
+        "mute": {"type": "boolean"},
+        "solo": {"type": "boolean"},
+        "default_direction": {"$ref": "#/$defs/direction"},
+        "clips": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {"$ref": "#/$defs/clip"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"role": {"const": "music"}}, "required": ["role"]},
+          "then": {
+            "properties": {
+              "default_direction": {"$ref": "#/$defs/musicDirection"},
+              "clips": {
+                "type": "array",
+                "items": {
+                  "properties": {"direction": {"$ref": "#/$defs/musicDirection"}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"role": {"const": "narration"}}, "required": ["role"]},
+          "then": {
+            "properties": {
+              "default_direction": {"$ref": "#/$defs/narrationDirection"},
+              "clips": {
+                "type": "array",
+                "items": {
+                  "properties": {"direction": {"$ref": "#/$defs/narrationDirection"}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"role": {"const": "ambient"}}, "required": ["role"]},
+          "then": {
+            "properties": {
+              "default_direction": {"$ref": "#/$defs/ambientDirection"},
+              "clips": {
+                "type": "array",
+                "items": {
+                  "properties": {"direction": {"$ref": "#/$defs/ambientDirection"}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"role": {"const": "sfx"}}, "required": ["role"]},
+          "then": {
+            "properties": {
+              "default_direction": {"$ref": "#/$defs/sfxDirection"},
+              "clips": {
+                "type": "array",
+                "items": {
+                  "properties": {"direction": {"$ref": "#/$defs/sfxDirection"}}
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"role": {"enum": ["stem", "other"]}},
+            "required": ["role"]
+          },
+          "then": {
+            "properties": {
+              "default_direction": {"$ref": "#/$defs/genericDirection"},
+              "clips": {
+                "type": "array",
+                "items": {
+                  "properties": {"direction": {"$ref": "#/$defs/genericDirection"}}
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

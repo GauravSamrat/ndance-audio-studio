@@ -1,0 +1,175 @@
+{
+  "schema_info": {
+    "format": "abundance_asset_requirements_v1",
+    "target_engine_format": {
+      "container": "wav",
+      "subtype": "PCM_16",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "note": "app/production/model.py requires 44,100 Hz stereo WAV (PCM_16 render) and a 64-char SHA-256 hex digest per registered asset."
+    }
+  },
+  "licensing_and_authenticity_rules": [
+    "All assets must be 100% original, custom-recorded, or properly licensed for commercial advertisement broadcast and digital distribution.",
+    "Do NOT download or use copyrighted music or unlicensed sample packs.",
+    "Do NOT label synthetic percussion as authentic recorded dhak or khol. If synthetic percussion is used temporarily during early timing tests, mark it explicitly as a synthetic_placeholder and replace it with authentic recorded or licensed folk percussion before final delivery.",
+    "Voiceover and instrumental music assets must be delivered as separate dry/isolated WAV files."
+  ],
+  "assets": [
+    {
+      "asset_id": "vo_ma_tara_hook_aa_gaya",
+      "role": "voice",
+      "description": "Dry studio voiceover recording of the hook: 'Aa Gaya, Aa Gaya, Aa Gaya!'",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo (or dual-mono)",
+      "used_in_prototype": true,
+      "licensing_requirement": "Original studio recording with full commercial buyout / talent release",
+      "status": "pending_recording"
+    },
+    {
+      "asset_id": "vo_ma_tara_opening_promise",
+      "role": "voice",
+      "description": "Dry studio voiceover recording of opening promise (4.5s-11.5s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": true,
+      "licensing_requirement": "Original studio recording with full commercial buyout / talent release",
+      "status": "pending_recording"
+    },
+    {
+      "asset_id": "vo_ma_tara_audience",
+      "role": "voice",
+      "description": "Dry studio voiceover recording for students, job seekers, and business visitors (12.0s-23.5s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original studio recording with full commercial buyout / talent release",
+      "status": "pending_recording"
+    },
+    {
+      "asset_id": "vo_ma_tara_core_value",
+      "role": "voice",
+      "description": "Dry studio voiceover recording of affordable accommodation, good food, and verified business placeholders (24.0s-35.5s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original studio recording with full commercial buyout / talent release; requires verified client details",
+      "status": "pending_client_details_and_recording"
+    },
+    {
+      "asset_id": "vo_ma_tara_climax",
+      "role": "voice",
+      "description": "Dry studio voiceover recording of emotional climax (36.0s-47.5s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original studio recording with full commercial buyout / talent release",
+      "status": "pending_recording"
+    },
+    {
+      "asset_id": "vo_ma_tara_cta",
+      "role": "voice",
+      "description": "Dry studio voiceover recording of hook callback and verified CTA placeholders (48.0s-57.5s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original studio recording with full commercial buyout / talent release; requires verified client details",
+      "status": "pending_client_details_and_recording"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec01_opening",
+      "role": "music",
+      "description": "Original instrumental stem (0.0s-1.8s): authentic recorded/licensed dhak/khol/kanshi + electronic kick/bass 'Dhan-te-na-na, dhum-dhum-dhoom' intro",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": true,
+      "authenticity_note": "Must use genuine recorded/licensed dhak and khol for final master; synthetic percussion is not an authentic substitute",
+      "licensing_requirement": "Original composition + cleared folk percussion recordings",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec01_hook_bed",
+      "role": "music",
+      "description": "Original instrumental stem (1.8s-6.0s) carved around VO frequencies",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": true,
+      "licensing_requirement": "Original composition + cleared folk percussion recordings",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec02_build",
+      "role": "music",
+      "description": "Original instrumental build stem (6.0s-18.0s; trimmed to 14.0s for prototype)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": true,
+      "licensing_requirement": "Original composition + cleared folk percussion recordings",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec03_riser",
+      "role": "music",
+      "description": "Original instrumental pre-drop riser stem (18.0s-24.0s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original composition",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec04_drop",
+      "role": "music",
+      "description": "Original instrumental drop stem (24.0s-36.0s) fusing folk percussion with modern electronic sub/synth",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "authenticity_note": "Must use genuine recorded/licensed dhak/khol/kanshi for final master",
+      "licensing_requirement": "Original composition + cleared folk percussion recordings",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec05_climax",
+      "role": "music",
+      "description": "Original emotional climax stem (36.0s-48.0s) with warm pads and acoustic-inspired lead",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original composition",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec06_ending_cta",
+      "role": "music",
+      "description": "Original CTA bed stem (48.0s-57.5s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original composition",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "mus_ma_tara_sec06_button",
+      "role": "music",
+      "description": "Original final 'dhum-dhum-dhoom' button stem (57.5s-60.0s)",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original composition + cleared folk percussion recordings",
+      "status": "pending_original_production"
+    },
+    {
+      "asset_id": "amb_kolkata_subtle_day",
+      "role": "ambience",
+      "description": "Subtle Kolkata daytime neighborhood ambience",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": true,
+      "licensing_requirement": "Original field recording or royalty-free commercial license",
+      "status": "pending_acquisition"
+    },
+    {
+      "asset_id": "sfx_festive_riser_hit",
+      "role": "sfx",
+      "description": "Short festive transition accent into hook",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": true,
+      "licensing_requirement": "Original sound design or royalty-free commercial license",
+      "status": "pending_production"
+    },
+    {
+      "asset_id": "sfx_white_noise_riser_impact",
+      "role": "sfx",
+      "description": "Electronic sweep/impact accent into the 24.0s drop",
+      "required_format": "WAV, 44100 Hz, 16-bit PCM, stereo",
+      "used_in_prototype": false,
+      "licensing_requirement": "Original sound design or royalty-free commercial license",
+      "status": "pending_production"
+    }
+  ]
+}
